@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: #e6f0ff;
+            display: flex;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            display: flex;
+            width: 800px;
+            height: 500px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            background-color: #007BFF;
+            color: white;
+        }
+
+        .form-section h2 {
+            margin-bottom: 30px;
+        }
+
+        .form-section input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-section input::placeholder {
+            color: #aaa;
+        }
+
+        .form-section button {
+            width: 100%;
+            padding: 12px;
+            background-color: white;
+            color: #007BFF;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-section button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .form-section a {
+            display: block;
+            margin-top: 15px;
+            color: #fff;
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        .image-section {
+            flex: 1;
+            background: url('https://i.pinimg.com/1200x/c9/cc/20/c9cc207a9aacae6a8e03ae3c18c48e21.jpg') no-repeat center center;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="form-section">
+            <h2>Login</h2>
+            <form method="POST">
+                <input name="email" type="email" placeholder="Email" required>
+                <input name="password" type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <a href="/register">Belum punya akun? Daftar</a>
+        </div>
+        <div class="image-section"></div>
+    </div>
+</body>
+
+</html>
