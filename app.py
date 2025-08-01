@@ -3,6 +3,8 @@ from flask_login import LoginManager
 from models import db, User
 from auth import auth, bcrypt
 from routes import routes
+from flask_bcrypt import Bcrypt
+from flask_login import LoginManager
 
 app = Flask(__name__)
 app.secret_key = 'secret-key'

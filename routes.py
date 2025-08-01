@@ -206,19 +206,16 @@ def tambah():
 @routes.route('/edit/<int:transaksi_id>', methods=['GET', 'POST'])
 @login_required
 def edit(transaksi_id):
-    # Cari transaksi berdasarkan ID dan pastikan milik user yang sedang login
     transaksi = Transaksi.query.filter_by(id=transaksi_id, user_id=current_user.id).first_or_404()
     kategori_list = ['Gaji', 'Makanan', 'Transportasi', 'Belanja', 'Hiburan', 'Lainnya', 'Pendidikan', 'Kesehatan', 'Pakaian', 'Investasi', 'Hadiah', 'Tagihan']
 
     if request.method == 'POST':
-        # Ambil data dari form
         tanggal_str = request.form.get('tanggal')
         keterangan = request.form.get('keterangan')
         amount = request.form.get('amount')
         tipe = request.form.get('tipe')
         kategori = request.form.get('kategori')
 
-        # Validasi input
         if not all([tanggal_str, keterangan, amount, tipe, kategori]):
             flash('Semua kolom harus diisi!', 'danger')
             return redirect(request.url)
@@ -237,7 +234,6 @@ def edit(transaksi_id):
             flash('Kategori tidak valid.', 'danger')
             return redirect(request.url)
 
-        # Update objek transaksi
         transaksi.keterangan = keterangan
         transaksi.tipe = tipe
         transaksi.kategori = kategori
@@ -245,8 +241,7 @@ def edit(transaksi_id):
         flash('Transaksi berhasil diperbarui!', 'success')
         return redirect('/dashboard')
 
-    # Render halaman edit.html untuk metode GET
-    return render_template('edit.html', transaksi=transaksi, kategori_list=kategori_list)
+    return render_template('edit_transaksi.html', transaksi=transaksi, kategori_list=kategori_list)
 
 @routes.route('/hapus/<int:transaksi_id>', methods=['POST'])
 @login_required
@@ -291,30 +286,6 @@ def grafik_bulanan():
                            labels_grafik=labels_grafik,
                            data_masuk_grafik=data_masuk_grafik,
                            data_keluar_grafik=data_keluar_grafik,
-                           kosong=False)
-
-@routes.route('/grafik_kategori')
-@login_required
-def grafik_kategori():
-    # Mengambil total pengeluaran per kategori untuk pengguna yang login
-    data_per_kategori = db.session.query(
-        Transaksi.kategori,
-        func.sum(Transaksi.amount)
-    ).filter(
-        Transaksi.user_id == current_user.id,
-        Transaksi.tipe == 'keluar' # Contoh: hanya fokus pada pengeluaran
-    ).group_by(Transaksi.kategori).all()
-
-    labels_kategori = [item[0] for item in data_per_kategori] # Nama kategori
-    data_kategori = [item[1] for item in data_per_kategori] # Jumlah uang
-
-    if not labels_kategori:
-        flash('Belum ada data pengeluaran untuk membuat grafik kategori.', 'info')
-        return render_template('grafik_kategori.html', labels_kategori=[], data_kategori=[], kosong=True)
-
-    return render_template('grafik_kategori.html',
-                           labels_kategori=labels_kategori,
-                           data_kategori=data_kategori,
                            kosong=False)
 
 
